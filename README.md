@@ -11,7 +11,8 @@ Official public distribution repository for **ProPlus Algo** desktop installers,
 
 | Platform | Installer | Size | SHA-256 Checksum |
 |---|---|---|---|
-| **Windows (64-bit)** | [Proplus.Algo.Setup.1.0.12.exe](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.12/Proplus.Algo.Setup.1.0.12.exe) | 74.64 MB | `234ace3ab53ddf7b1c6f854373ed6912f7c92a6c6b9b2cc45361d00df6c0ad45` |
+| **Windows (64-bit x64)** | [Proplus.Algo.Setup.1.0.12.exe](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.12/Proplus.Algo.Setup.1.0.12.exe) | 74.64 MB | `234ace3ab53ddf7b1c6f854373ed6912f7c92a6c6b9b2cc45361d00df6c0ad45` |
+| **Windows (ARM64)** | [Proplus.Algo.Setup.1.0.12-arm64.exe](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.12/Proplus.Algo.Setup.1.0.12-arm64.exe) | 70.22 MB | `a5539542dd6cf362d90df228a3fcd80c763e6acc01dd10694bb8a990457cd1e0` |
 | **Linux (.AppImage)** | [Proplus.Algo-1.0.12-x86_64.AppImage](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.12/Proplus.Algo-1.0.12-x86_64.AppImage) | 95.88 MB | `443d914ddd3b6ec78f423b6e2ba9be2738b8fa0af0fa9b9317aac123824310d7` |
 | **Linux (.deb)** | [Proplus.Algo-1.0.12-amd64.deb](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.12/Proplus.Algo-1.0.12-amd64.deb) | 66.52 MB | `71986d6b1c10d5e2fce3f36dd0cbbf01c0fef1d78d956673552916acaab1c560` |
 | **macOS (.dmg)** | [Proplus.Algo-1.0.12-arm64.dmg](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.12/Proplus.Algo-1.0.12-arm64.dmg) | 99.75 MB | `08bc2bb74b2673db22d5f6ee87c4b7873126be7c94472cea16c99fd6451b78ba` |
