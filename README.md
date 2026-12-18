@@ -46,11 +46,10 @@ Already installed? Open **Profile → Trading Preferences → Check for Updates*
 - **Simulation:** Built-in ProPlus Demo Account (`₹2,00,000` Paper Trading)
 
 ## Baseline System Requirements *(Estimated)*
-- **Windows:** Windows 10/11 (64-bit), 4 GB RAM min (8 GB rec.), 500 MB free disk, broadband internet, 1280×720 display min (1440×900 rec.)
-- **Linux:** Ubuntu 22.04+ / Debian 12+ (64-bit), 4 GB RAM min (8 GB rec.), 500 MB free disk, broadband internet, 1280×720 display min (1440×900 rec.)
+- **Windows:** Windows 10/11 (64-bit), 4 GB RAM min (8 GB recommended), 500 MB free disk, broadband internet, 1280×720 display min (1440×900 recommended)
+- **Linux:** Ubuntu 22.04+ / Debian 12+ (64-bit), 4 GB RAM min (8 GB recommended), 500 MB free disk, broadband internet, 1280×720 display min (1440×900 recommended)
 - **macOS:** macOS 12 Monterey or later (Apple Silicon arm64 build available)
 
 ## Support & Compliance
-- **Support:** support@proplusalgo.com (Mon–Fri 08:30 AM – 06:00 PM IST, Sat 10:00 AM – 02:00 PM IST)
-- **Compliance:** compliance@proplusalgo.com
+- **Support:** proplussupport.verify@gmail.com · proplus.support@gmail.com (Mon–Fri 08:30 AM – 06:00 PM IST, Sat 10:00 AM – 02:00 PM IST)
 - Financial markets carry substantial risk. No algorithm guarantees profits or eliminates losses. ProPlus Algo does not represent itself as SEBI-approved, registered, or authorized unless independently verified.
