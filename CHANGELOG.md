@@ -2,6 +2,22 @@
 
 All notable public releases of **ProPlus Algo** desktop application by **PROPLUS TECH**.
 
+## [v1.0.13] — 2026-12-21
+### Added
+- Standalone **Admin Minimum Capital Guard** (`5. Minimum Capital Guard (Live & Demo)`) enforcing minimum capital across both **Live Broker** and **Paper/Demo** accounts.
+- **Pre-order capital verification** inside trade execution that fetches fresh margin/balance before every BUY order and blocks orders with a clear *Available vs Required ₹* warning when insufficient.
+- **Multi-session Opening Rectangle windows (1–6)** configurable by administrators in Strategy Studio.
+- Cost-aware institutional backtest engine and **TP × SL parameter sweep optimizer** in the Admin Strategy Studio.
+- Native **macOS Intel (`x64`)** installer alongside **Apple Silicon (`arm64`, M1–M5)** `.dmg` and `.zip` bundles.
+- Registered **macOS (`darwin`) `v1.0.13`** in the self-hosted in-app updater (alongside `win32`).
+
+### Changed
+- Redesigned position sizing into **3 clear boxes**: `Units per Lot (Lot Size) × Number of Lots = Total Quantity (auto-calculated)`.
+- Clarified rule control labels (`Rectangle Start / End`, `Order Fill Timeout`).
+
+### Fixed
+- Fixed macOS packaging CI workflow: unset empty signing secrets before packaging, added unique architecture-suffixed DMG volume titles, built `arm64` and `x64` sequentially to prevent `hdiutil detach` volume collisions, and verified ad-hoc code signing with `lipo -info` and `codesign --verify --deep --strict`.
+
 ## [v1.0.12] — 2026-12-19
 ### Added
 - Weekend trading lock for standard user accounts (`Bot Locked (Weekend)`).
