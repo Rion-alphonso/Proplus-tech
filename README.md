@@ -4,27 +4,28 @@ Official public distribution repository for **ProPlus Algo** desktop installers,
 
 > This repository hosts compiled releases and changelogs only. No application source code, API keys, or credentials are stored here.
 
-## Latest Release: `v1.0.13` (2026-12-21)
+## Latest Release: `v1.0.17` (2026-12-23)
 
-- **Release Page:** [github.com/Rion-alphonso/Proplus-tech/releases/tag/v1.0.13](https://github.com/Rion-alphonso/Proplus-tech/releases/tag/v1.0.13)
+- **Release Page:** [github.com/Rion-alphonso/Proplus-tech/releases/tag/v1.0.17](https://github.com/Rion-alphonso/Proplus-tech/releases/tag/v1.0.17)
 - **Full Changelog:** [CHANGELOG.md](./CHANGELOG.md)
 
-### Highlights in `v1.0.13`
-- **Minimum Capital Guard (Live & Demo):** Standalone admin-controlled minimum capital requirement applied to both Live Broker and Paper/Demo accounts.
-- **Pre-Order Capital Verification:** Checks live margin / paper balance right before every BUY order and blocks execution with a clear *Available vs Required ₹* warning if funds are insufficient.
-- **Clearer 3-Box Position Sizing:** `Units per Lot × Number of Lots = Total Quantity (auto-calculated)`.
-- **Multi-Session Rectangles & Institutional Backtesting:** Support for 1–6 Opening Rectangle sessions per day plus cost-aware backtesting and TP × SL parameter sweep optimization in Admin Strategy Studio.
-- **macOS Dual-Architecture Release:** Native **Apple Silicon (`arm64`, M1–M5)** and **Intel (`x64`)** `.dmg` and `.zip` packages built sequentially with verified ad-hoc signing.
+### Highlights in `v1.0.17`
+- **Local Vault Session Status Fix:** Desktop `getTokenStatus()` / `getBrokerStatus()` read directly from your Local Encrypted Vault (`SAHI`, `UPSTOX`, `DHAN`), eliminating false *"Session Expired"* blockers at start.
+- **Dynamic Sahi Symbol Resolution:** Resolves display labels (e.g. `NIFTY 25000 CE`) to exact spaceless Sahi exchange symbols with live `lot_size`, `tick_size_paise`, and `freeze_quantity` metadata.
+- **Atomic SL-LMT Exits & Cancel-Fail Guard:** `TARGET_HIT` atomically converts resting Sahi SL-LMT orders to LMT, and `STOP_LOSS_HIT` cancels first with order-outcome checks to guard against duplicate `SELL` orders.
+- **Async Order Fill Confirmation & Multi-Slice Partial Fill Recovery:** Confirms execution before placing the protective SL-LMT leg and preserves already-filled slices (`PARTIAL`) if a later slice fails.
+- **Cross-Account Isolation & Journal Integrity:** Removed cross-account credential fallbacks across reconcilers and watchdog; local execution sync merges metadata cleanly without reopening `CLOSED` trades.
+- **Connectivity Update:** Updated desktop API endpoint to restore login, Google SSO, and in-app updates.
 
-### Download `v1.0.13`
+### Download `v1.0.17`
 
 | Platform | Installer | Size | SHA-256 Checksum |
 |---|---|---|---|
-| **Windows (64-bit x64)** | [Proplus.Algo.Setup.1.0.13.exe](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.13/Proplus.Algo.Setup.1.0.13.exe) | 74.63 MB | `2e864309674175d1f3b8d39fbbbe9b0cbcb1d7b24879cf6ec0d863141973885f` |
-| **macOS Apple Silicon (`arm64`, M1–M5 `.dmg`)** | [Proplus.Algo-1.0.13-arm64.dmg](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.13/Proplus.Algo-1.0.13-arm64.dmg) | 98.92 MB | `2bbd045e6ad51fa9400b4bd6364fea4648c9419869ef38463363b83b32664e3a` |
-| **macOS Apple Silicon (`arm64`, M1–M5 `.zip`)** | [Proplus.Algo-1.0.13-arm64.zip](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.13/Proplus.Algo-1.0.13-arm64.zip) | 94.71 MB | `006bd38050bee89211b27d52a4391b7183324a39ceace0f7de98e2b65cf87688` |
-| **macOS Intel (`x64` `.dmg`)** | [Proplus.Algo-1.0.13-x64.dmg](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.13/Proplus.Algo-1.0.13-x64.dmg) | 105.79 MB | `ed952980dc22e709c4a59f258fb1d0c7d9bda55a263259af14cb4e6fb74a56da` |
-| **macOS Intel (`x64` `.zip`)** | [Proplus.Algo-1.0.13-x64.zip](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.13/Proplus.Algo-1.0.13-x64.zip) | 101.61 MB | `10aaf4d1905e7aeb138e392e3ba63df7b81cf0e6e95bf29de16222675114f677` |
+| **Windows (64-bit x64)** | [Proplus.Algo.Setup.1.0.17.exe](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.17/Proplus.Algo.Setup.1.0.17.exe) | 74.66 MB | `fe965e1513bc2bbb3519c7199fe7b00ae296fec12f244366c0b046ad2589a858` |
+| **macOS Apple Silicon (`arm64`, M1–M5 `.dmg`)** | [Proplus.Algo-1.0.17-arm64.dmg](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.17/Proplus.Algo-1.0.17-arm64.dmg) | 98.96 MB | `b6368bb74ea331943c01279a51f22545bd2810ac97a0572d86c11209cd38a574` |
+| **macOS Apple Silicon (`arm64`, M1–M5 `.zip`)** | [Proplus.Algo-1.0.17-arm64.zip](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.17/Proplus.Algo-1.0.17-arm64.zip) | 94.74 MB | `919d0ed8aaf43323a3c3cbc5c5e72cceddc4b54e20581c40ce0f4afe1416c756` |
+| **macOS Intel (`x64` `.dmg`)** | [Proplus.Algo-1.0.17-x64.dmg](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.17/Proplus.Algo-1.0.17-x64.dmg) | 105.83 MB | `474c54a9edc00f42ccfde614072a81d683bfd70afe5c5b4ac83907605fa37e02` |
+| **macOS Intel (`x64` `.zip`)** | [Proplus.Algo-1.0.17-x64.zip](https://github.com/Rion-alphonso/Proplus-tech/releases/download/v1.0.17/Proplus.Algo-1.0.17-x64.zip) | 101.64 MB | `ba3ba8197b614a3c7c8ca73839a59cdd27cae6af6379e0551ff077a33b21a7e9` |
 
 ### Previous Platform Builds (`v1.0.12`)
 Linux and Windows ARM64 installers remain available under [v1.0.12](https://github.com/Rion-alphonso/Proplus-tech/releases/tag/v1.0.12):
@@ -39,12 +40,12 @@ Linux and Windows ARM64 installers remain available under [v1.0.12](https://gith
 
 **Windows (PowerShell):**
 ```powershell
-Get-FileHash "Proplus.Algo.Setup.1.0.13.exe" -Algorithm SHA256
+Get-FileHash "Proplus.Algo.Setup.1.0.17.exe" -Algorithm SHA256
 ```
 
 **macOS:**
 ```bash
-shasum -a 256 "Proplus.Algo-1.0.13-arm64.dmg"
+shasum -a 256 "Proplus.Algo-1.0.17-arm64.dmg"
 ```
 
 **Linux:**
@@ -55,27 +56,10 @@ sha256sum "Proplus.Algo-1.0.12-x86_64.AppImage"
 Compare the output hash against the corresponding `.sha256` file attached to each release.
 
 ## Install Notes
-- **Windows (`x64`):** Run `Proplus.Algo.Setup.1.0.13.exe`. Existing accounts, trade journals, and preferences persist across upgrades (stable loopback port `47831`).
-- **macOS (Apple Silicon M1–M5 & Intel):** Open the matching `.dmg` (`arm64` for M1–M5, `x64` for Intel) and drag **Proplus Algo.app** into **Applications**. On first launch (ad-hoc signed build), if Gatekeeper shows *"is damaged and can't be opened"*, run once in Terminal:
-  ```bash
-  xattr -cr "/Applications/Proplus Algo.app"
-  ```
-- **Linux (`.AppImage`):** Run `chmod +x Proplus.Algo-1.0.12-x86_64.AppImage && ./Proplus.Algo-1.0.12-x86_64.AppImage`. On Ubuntu 22.04+ / Debian 12+, install `libfuse2` if prompted.
-- **Linux (`.deb`):** Run `sudo dpkg -i Proplus.Algo-1.0.12-amd64.deb`.
-
-## In-App Updates
-Already installed? Open **Profile → Trading Preferences → Check for Updates** inside ProPlus Algo to download and install updates with automatic SHA-256 verification (**Windows `win32`** and **macOS Apple Silicon `darwin`** are both on `v1.0.13`).
-
-## Supported Integrations & Plans
-- **Brokers:** Upstox (OAuth v2), Dhan (DhanHQ v2), Sahi
-- **Simulation:** Built-in ProPlus Demo Account (`₹2,00,000` Paper Trading)
-- **Plans:** Proplus Trial Plan · Proplus Monthly Plan · Proplus Quarter Plan · Proplus Half-Yearly Plan · Proplus Annual Plan
-
-## Baseline System Requirements
-- **Windows:** Windows 10/11 (64-bit), 4 GB RAM min (8 GB recommended), 500 MB free disk, broadband internet, 1280×720 display min (1440×900 recommended)
-- **macOS:** macOS 12 Monterey or later (native `arm64` M1–M5 and Intel `x64` builds available)
-- **Linux:** Ubuntu 22.04+ / Debian 12+ (64-bit), 4 GB RAM min (8 GB recommended), 500 MB free disk, broadband internet, 1280×720 display min (1440×900 recommended)
+- **Windows (`x64`):** Run `Proplus.Algo.Setup.1.0.17.exe`.
+- **macOS (Ad-hoc Signed):** Drag `Proplus Algo.app` into `/Applications`. If Gatekeeper warns on first launch, run: `xattr -cr "/Applications/Proplus Algo.app"`.
+- **System Requirements:** Windows 10/11 (64-bit) or macOS 12+ (`arm64` M1–M5 or Intel `x64`), 4 GB RAM min (8 GB recommended), 500 MB free disk, broadband internet, 1280×720 display min (1440×900 recommended).
 
 ## Support & Compliance
-- **Support:** proplussupport.verify@gmail.com · proplus.support@gmail.com (Mon–Fri 08:30 AM – 06:00 PM IST, Sat 10:00 AM – 02:00 PM IST)
+- **Support:** support@proplusalgo.com · compliance@proplusalgo.com (Mon–Fri 08:30 AM – 06:00 PM IST, Sat 10:00 AM – 02:00 PM IST)
 - Financial markets carry substantial risk. No algorithm guarantees profits or eliminates losses. ProPlus Algo does not represent itself as SEBI-approved, registered, or authorized unless independently verified.
