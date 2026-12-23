@@ -2,6 +2,15 @@
 
 All notable public releases of **ProPlus Algo** desktop application by **PROPLUS TECH**.
 
+## [v1.0.18] — 2026-12-24
+### Fixed & Hardened
+- **Execution Safety:** Fixed `v1.0.17` unconfirmed-fill regression (`fill_confirmed: false` keeps `filled_qty = 0`), added SL-LMT → LMT exit fill polling, fixed `sahi_ws.py` `target_user_id` broadcast crash, prevented watchdog DB fake closes (`CRITICAL_ALERT`), and raised `ValueError` on missing limit reference price.
+- **Upstox & Dhan `LOCAL_DIRECT` Parity:** Completed local direct `place_order` (₹0.05 tick rounding, limit protection, freeze slicing, fill polling, optional SL leg) and `modify_order`.
+- **Duplicate-SELL & Race Guards:** Broker REST services throw on HTTP errors, `getOrderOutcome` handles `PARTIAL`/mixed slices + `upstoxService.getOrders()`, `LIVE→PAPER` switches preserve real broker exits, 60s `recentlyClosedTradeIds` prevents resurrection, `proplus_pending_live_trade` checkpoints crash recovery, and trailing SL tracks confirmed `brokerStopLoss`.
+- **Local Sahi Candles & Feed Hardening:** Added local Sahi `get_candles` / `get_quotes` / `get_option_chain` (incl. `NIFTY 50` spot ID `10854` and cached `/resolve-symbol` lookup), `SystemFeedConfig("primary")` DB fallback, accurate `v3_feed.is_healthy` WS status, `feed_connected`/`feed_source` UI display, Upstox `_is_jwt_expired()` bootstrap guard, and 60s 401/403 backoff.
+- **Static IP & IPv6/CGNAT Guards:** Forced IPv4 (`family: 4`) on desktop broker HTTPS calls, removed silent `localSystemIp` auto-binding, added Pre-Whitelist Confirmation Modal (strict `0..255` + CGNAT `100.64.0.0/10` classifier, 7-day drift banner, Primary+Secondary slots with cooldown countdowns), and labeled Admin Session IPs with an **`IPv6 Dynamic`** warning badge.
+- **SEBI Path A White-Box Alignment:** Removed `FORCE_ON` / `FORCE_BOT_ON` / `lock_user_toggle` (emergency Stop Bot Kill-Switch only), stopped DB-only fake force-closes (`PENDING_MANUAL_CLOSE`), converted strategy pushes to opt-in drafts (`STRATEGY_VERSION_AVAILABLE`), added desktop 6 OPS `TokenBucketRateLimiter` + `algo_id` + IPv4-scrubbed `order_audit.jsonl`, removed server static-IP paste instructions, and added SEBI F&O Risk Disclosure + SCORES 2.0 / SMART ODR escalation details.
+
 ## [v1.0.17] — 2026-12-23
 ### Fixed & Improved
 - **Local Vault Session Status:** Desktop `getTokenStatus()` / `getBrokerStatus()` read directly from the Local Encrypted Vault (`SAHI`, `UPSTOX`, `DHAN`), eliminating false *"Session Expired"* blockers at startup.
